@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dfded9">
+  <title>Scientific Calculator</title>
+  <link rel="icon" href="calculator.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="calculator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="device" aria-label="Calculator">
+    <header class="head">
+      <h1 class="sr-only">Scientific Calculator</h1>
+      <span class="model">SC-01</span>
+      <div class="solar" aria-hidden="true"></div>
+    </header>
+
+    <div class="bezel">
+      <section class="screen" aria-label="Display">
+        <div class="indicators">
+          <span id="unit">DEG</span>
+          <span id="memory" hidden>M</span>
+          <span id="expression"></span>
+          <button id="copy" aria-label="Copy number" title="Copy number">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15.5 5V4a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H5"/></svg>
+          </button>
+        </div>
+        <div id="lcd" aria-hidden="true"></div>
+        <output id="answer" class="sr-only" aria-label="Displayed number">0</output>
+        <div id="message" role="status" hidden></div>
+      </section>
+    </div>
+
+    <div class="tools">
+      <button id="scientific" aria-pressed="false" aria-controls="functions" title="Toggle scientific keys">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21q4 1 5-5l2-9q1-5 5-4M4 10h9M14 13l7 8m0-8-7 8"/></svg>
+        Scientific
+      </button>
+      <button id="history" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3 10a9 9 0 1 1 .4 5M12 7v5l3.5 2"/></svg>
+        History
+      </button>
+      <button id="sound" class="icon" aria-label="Key sounds" aria-pressed="false" title="Turn key sounds on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="muted" d="m16.5 9.5 5 5m0-5-5 5"/><path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button id="shortcuts" class="icon" aria-label="Keyboard shortcuts" aria-haspopup="dialog" title="Keyboard shortcuts (?)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.2M8.5 9h.2M12 9h.2M15.5 9h.2M19 9h.2M5 12h.2M8.5 12h.2M12 12h.2M15.5 12h.2M19 12h.2M8 15.3h8"/></svg>
+      </button>
+    </div>
+
+    <div id="functions" class="keys science" hidden>
+      <button data-key="angle" title="Change angle unit">DEG</button>
+      <button data-key="sin" data-alt="asin">sin</button>
+      <button data-key="cos" data-alt="acos">cos</button>
+      <button data-key="tan" data-alt="atan">tan</button>
+      <button data-key="second" aria-pressed="false">2nd</button>
+      <button data-key="pi" aria-label="Pi">π</button>
+      <button data-key="e" aria-label="Euler's number">e</button>
+      <button data-key="ln" data-alt="exp">ln</button>
+      <button data-key="log" data-alt="ten">log</button>
+      <button data-key="sqrt" data-alt="cbrt" aria-label="Square root">√</button>
+      <button data-key="(">(</button>
+      <button data-key=")">)</button>
+      <button data-key="square" data-alt="recip" aria-label="Square">x²</button>
+      <button data-key="^" aria-label="Raise to power">xʸ</button>
+      <button data-key="!" aria-label="Factorial">n!</button>
+    </div>
+    <div class="keys memory">
+      <button data-key="mc" title="Clear memory">MC</button>
+      <button data-key="mr" title="Recall memory">MR</button>
+      <button data-key="m-" title="Subtract from memory">M−</button>
+      <button data-key="m+" title="Add to memory">M+</button>
+    </div>
+    <div class="keys keypad">
+      <button data-key="clear" class="utility ac" title="All clear (Esc)">AC</button>
+      <button data-key="back" class="utility" aria-label="Backspace" title="Backspace">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 4.5H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8.7q-.9 0-1.6-.8L1.5 12l5.6-6.7q.7-.8 1.6-.8Z"/><path d="m11.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></svg>
+      </button>
+      <button data-key="%" class="utility" aria-label="Percent">%</button>
+      <button data-key="/" class="operator" aria-label="Divide">÷</button>
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <button data-key="*" class="operator" aria-label="Multiply">×</button>
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button data-key="-" class="operator" aria-label="Subtract">−</button>
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button data-key="+" class="operator" aria-label="Add">+</button>
+      <button data-key="sign" aria-label="Change sign">±</button>
+      <button data-key="0">0</button>
+      <button data-key="." aria-label="Decimal point">.</button>
+      <button data-key="=" class="equals" aria-label="Equals">=</button>
+    </div>
+  </main>
+
+  <dialog id="history-panel" aria-labelledby="history-title">
+    <header>
+      <h2 id="history-title">History</h2>
+      <button class="close icon" aria-label="Close history" autofocus>×</button>
+    </header>
+    <div id="records"></div>
+    <footer><span>Select a result to reuse it.</span><button id="erase">Clear history</button></footer>
+  </dialog>
+  <dialog id="shortcuts-panel" aria-labelledby="shortcuts-title">
+    <header>
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button class="close icon" aria-label="Close shortcuts" autofocus>×</button>
+    </header>
+    <dl>
+      <dt>Calculate</dt><dd>Enter or =</dd>
+      <dt>Clear</dt><dd>Esc or Delete</dd>
+      <dt>Remove last input</dt><dd>Backspace</dd>
+      <dt>Arithmetic</dt><dd>+ − * / %</dd>
+      <dt>Group terms</dt><dd>( )</dd>
+      <dt>Power, factorial</dt><dd>^ !</dd>
+      <dt>Change sign</dt><dd>F9</dd>
+      <dt>Scientific keys</dt><dd>S</dd>
+      <dt>History</dt><dd>H</dd>
+      <dt>Copy or paste</dt><dd>Ctrl C / V</dd>
+      <dt>Shortcuts</dt><dd>?</dd>
+    </dl>
+  </dialog>
+</body>
+</html>

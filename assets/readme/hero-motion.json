@@ -1,0 +1,99 @@
+{
+  "width": 1200,
+  "fps": 30,
+  "duration": 6,
+  "colors": 256,
+  "dither": "none",
+  "clip_to_base_alpha": true,
+  "max_size_mb": 2,
+  "layers": [
+    {
+      "id": "press-0",
+      "enter": {
+        "start": 0.55,
+        "end": 0.61
+      },
+      "exit": {
+        "start": 0.72,
+        "end": 0.95
+      }
+    },
+    {
+      "id": "base-two",
+      "enter": {
+        "start": 0.63,
+        "end": 0.74
+      },
+      "exit": {
+        "start": 1.61,
+        "end": 1.74
+      }
+    },
+    {
+      "id": "press-1",
+      "enter": {
+        "start": 1.38,
+        "end": 1.44
+      },
+      "exit": {
+        "start": 1.55,
+        "end": 1.78
+      }
+    },
+    {
+      "id": "power",
+      "enter": {
+        "start": 1.46,
+        "end": 1.57
+      },
+      "exit": {
+        "start": 2.4,
+        "end": 2.51
+      }
+    },
+    {
+      "id": "press-2",
+      "enter": {
+        "start": 2.14,
+        "end": 2.2
+      },
+      "exit": {
+        "start": 2.31,
+        "end": 2.54
+      }
+    },
+    {
+      "id": "exponent",
+      "enter": {
+        "start": 2.22,
+        "end": 2.33
+      },
+      "exit": {
+        "start": 3.25,
+        "end": 3.36
+      }
+    },
+    {
+      "id": "press-3",
+      "enter": {
+        "start": 2.96,
+        "end": 3.02
+      },
+      "exit": {
+        "start": 3.13,
+        "end": 3.36
+      }
+    },
+    {
+      "id": "answer",
+      "enter": {
+        "start": 3.04,
+        "end": 3.15
+      },
+      "exit": {
+        "start": 5.42,
+        "end": 5.75
+      }
+    }
+  ]
+}
